@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Anima — Découvrir les animés</title>
+    <link rel="preconnect" href="https://cdn.myanimelist.net" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Anima accueil">
+        <span class="brand-mark">A</span>
+        <span>ANIMA</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="active" href="#discover">Découvrir</a>
+        <a href="#popular">Populaire</a>
+        <a href="#calendar">Calendrier</a>
+      </nav>
+      <button class="icon-button" id="searchToggle" type="button" aria-label="Ouvrir la recherche">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="discover">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">À NE PAS MANQUER</p>
+          <h1 id="heroTitle">Chargement...</h1>
+          <div class="meta" id="heroMeta"></div>
+          <p class="synopsis" id="heroSynopsis"></p>
+          <div class="hero-actions">
+            <button class="primary-button" id="heroTrailer" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+              Bande-annonce
+            </button>
+            <button class="secondary-button" id="heroDetails" type="button">Plus d’infos</button>
+          </div>
+        </div>
+        <div class="hero-index"><span id="heroIndex">01</span><span class="hero-line"></span><span id="heroTotal">05</span></div>
+      </section>
+
+      <section class="catalog" id="popular">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORER</p>
+            <h2>Les plus populaires</h2>
+          </div>
+          <a href="#" id="viewAll">Voir tout <span>→</span></a>
+        </div>
+        <div class="anime-grid" id="animeGrid" aria-live="polite">
+          <div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="search-dialog" id="searchDialog">
+      <div class="search-shell">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+          <input id="searchInput" type="search" placeholder="Rechercher un animé..." autocomplete="off" />
+          <button id="closeSearch" type="button" aria-label="Fermer">Esc</button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </dialog>
+
+    <dialog class="detail-dialog" id="detailDialog">
+      <button class="dialog-close" id="closeDetails" type="button" aria-label="Fermer">×</button>
+      <div id="detailContent"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
